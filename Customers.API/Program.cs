@@ -6,7 +6,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 // add db context
-builder.Services.AddDbContext<CustomersContext>(options => options.UseSqlServer("name:ConnetionStrings;DefaultConnection"));
+builder.Services.AddDbContext<CustomersContext>(options => 
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
+);
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
